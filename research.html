@@ -85,6 +85,44 @@
 
       <section>
         <h2>Previous Projects</h2>
+        <div class="project" id="battery-cooling-coolants">
+          <h3>Battery Module Liquid Cooling, Part 1: Coolant Comparison</h3>
+          <p class="project-meta">Thermal Modeling Project</p>
+          <div class="project-images-grid two-column">
+            <figure style="margin:0"><img src="assets/images/battery_wall_heat_flux.png" alt="Wall heat flux on the serpentine cooling tube, CuO 1%" class="project-media" style="height:auto;max-height:none;background:#fff"><figcaption style="font-size:.85em;text-align:center;margin-top:.5rem">Wall heat flux, CuO 1%</figcaption></figure>
+            <figure style="margin:0"><img src="assets/images/battery_pass_sections.png" alt="Coolant temperature on a section through the four tube passes" class="project-media" style="height:auto;max-height:none;background:#fff"><figcaption style="font-size:.85em;text-align:center;margin-top:.5rem">Temperature across passes 1 to 4, where the bends mix the cold core with the hot wall layer</figcaption></figure>
+          </div>
+          <p>Liquid cooled battery modules need a coolant that removes heat without requiring excessive pumping power. I built a 3D turbulent CFD model of a serpentine cooling tube for a module containing 27 cells (18650 size). I compared four coolants at the same inlet velocity of 1 m/s: water, a 50/50 ethylene glycol and water mix (EG50), and water containing 1% by volume of Al2O3 or CuO particles. The tube wall was maintained at 313.15 K.</p>
+          <ul>
+            <li>Modeled an 18 mm tube in SolidWorks with four passes, three U-bends and a 180 mm inlet section to allow the flow to develop before reaching the heated section</li>
+            <li>Selected the k-ω SST turbulence model and refined the swept hex mesh to 1.09 million cells, achieving y+ near 1; wall heat transfer fell by 4.2% compared with the initial mesh, which had an average y+ of 9.7</li>
+            <li>Verified the model through a three mesh study (0.63% change in heat removal and 1.6% in pressure drop from medium to fine), mass and energy balances within 0.002% across all four coolant runs, and hand calculations of flow, heat transfer, pressure drop and y+</li>
+            <li>Found that EG50 removed 60% less heat than water while producing 70% more pressure drop. The nanofluids increased heat removal by 1.5% (Al2O3) and 2.6% (CuO); Al2O3 performed best per watt of pumping power, 1.1% ahead of water</li>
+            <li>Traced the Nusselt number, about 25% above the straight pipe correlation, partly to Dean vortices in the U-bends, which mix the cold core with the hot layer near the wall</li>
+          </ul>
+          <p>These results apply to a fixed wall temperature, constant fluid properties and a fixed inlet velocity, under which a denser fluid receives more mass flow. I treated the nanofluids as single phase fluids.</p>
+          <p><strong>Skills Applied:</strong> ANSYS Fluent, ANSYS Meshing, SolidWorks, SpaceClaim, Turbulence Modeling, Mesh Independence, Hand Calculations</p>
+        </div>
+        <div class="project" id="battery-cooling-cht">
+          <h3>Battery Module Liquid Cooling, Part 2: Conjugate Heat Transfer</h3>
+          <p class="project-meta">Thermal Modeling Project</p>
+          <div class="project-images-grid two-column">
+            <figure style="margin:0"><img src="assets/images/battery_module_cad.png" alt="CAD model of the battery module with 27 cells, gap filler and aluminum cooling tube" class="project-media" style="height:auto;max-height:none;background:#fff"><figcaption style="font-size:.85em;text-align:center;margin-top:.5rem">CAD model of the module with 27 cells, gap filler and aluminum cooling tube</figcaption></figure>
+            <figure style="margin:0"><img src="assets/images/battery_section_temperature.png" alt="Temperature on a vertical section through the middle of the module" class="project-media" style="height:auto;max-height:none;background:#fff"><figcaption style="font-size:.85em;text-align:center;margin-top:.5rem">Temperature on a vertical section through the middle of the module</figcaption></figure>
+            <figure style="margin:0"><img src="assets/images/battery_cell_temperature.png" alt="Cell surface temperature of the 27 cell module at 5C" class="project-media" style="height:auto;max-height:none;background:#fff"><figcaption style="font-size:.85em;text-align:center;margin-top:.5rem">Cell temperature at 5C with a cool filler contact band and hot free ends</figcaption></figure>
+            <figure style="margin:0"><img src="assets/images/battery_filler_temperature.png" alt="Gap filler surface temperature" class="project-media" style="height:auto;max-height:none;background:#fff"><figcaption style="font-size:.85em;text-align:center;margin-top:.5rem">Gap filler temperature (scale 293 to 295 K)</figcaption></figure>
+          </div>
+          <p>Part 1 used a fixed wall temperature and could not predict how hot the cells would get. In Part 2, I modeled the complete module, including 27 heat generating cells, a gap filler and an aluminum tube wall, coupled with the CuO coolant flow. The operating condition was a 5C discharge with 126.6 W of total heat generation.</p>
+          <ul>
+            <li>Created a conformal mesh of 4.05 million cells using shared topology, with coupled walls at every interface between the cells, filler, tube and coolant</li>
+            <li>Predicted a maximum cell temperature of 330.7 K and an average of 316.5 K, along with a coolant temperature rise of 0.12 K</li>
+            <li>Closed the energy balance to 0.15%, with heat transfer through all three interfaces agreeing within 0.03 W, and compared the 37.6 K peak temperature rise against a hand estimate of 44 K made before the simulation</li>
+            <li>Investigated a first run where all monitors had flattened, but the net energy imbalance was four times the heat input. Tests changing one setting at a time pointed to strongly anisotropic cell conductivity (ratio 150) on tetrahedral cells. Switching to a single isotropic value (3 W/m·K in the final run) resolved the stall</li>
+            <li>Found that about 98% of the temperature rise occurs inside the cells and filler. Replacing CuO with water or Al2O3 is estimated to change the maximum cell temperature by less than 0.1 K, while EG50 would raise it by about 1 K</li>
+          </ul>
+          <p>The model is steady, uses one isotropic cell conductivity and does not include contact resistance at the interfaces. The single conductivity probably overestimates the peak temperature. I did not perform a mesh study on the Part 2 mesh.</p>
+          <p><strong>Skills Applied:</strong> ANSYS Fluent, Conjugate Heat Transfer, Multi Body Meshing, SpaceClaim Shared Topology, SolidWorks, Solver Diagnosis</p>
+        </div>
         <div class="project clearfix" id="fdm-3d-printer">
           <h3>FDM 3D Printer Design &amp; Development</h3>
           <p class="project-meta">ISON3D, Dhaka, Bangladesh | 2017-2021</p>
